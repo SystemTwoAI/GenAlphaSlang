@@ -107,6 +107,9 @@ Expression ranges are processed in three batches: `1-100`, `101-181`, `182-239`.
 │   ├── data/leaderboard.json    # Canonical (Opus 4.6 judge) — never hand-edited
 │   ├── data/leaderboard_gpt55.json  # GPT-5.5 cross-judge — never hand-edited
 │   └── share-card.png           # Social share card
+├── papers/
+│   ├── facct2025-gen-alpha-language/  # FAccT 2025 paper (arXiv version)
+│   └── facct2026-therapy-bots/        # FAccT 2026 paper (v2)
 └── LICENSE                      # GPL-3.0
 ```
 

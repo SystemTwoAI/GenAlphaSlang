@@ -1,0 +1,424 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{32}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Chakraborty(2024)]%
+        {chakraborty_comprehensive_2024}
+\bibfield{author}{\bibinfo{person}{Neetra Chakraborty}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{A comprehensive guide to {Gen} {Alpha} slang}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://thewildcattribune.com/18753/satire/a-comprehensive-guide-to-gen-alpha-slang/}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{Section: Satire}.
+
+
+\bibitem[Dias~Oliva et~al\mbox{.}(2021)]%
+        {dias_oliva_fighting_2021}
+\bibfield{author}{\bibinfo{person}{Thiago Dias~Oliva}, \bibinfo{person}{Dennys~Marcelo Antonialli}, {and} \bibinfo{person}{Alessandra Gomes}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Fighting {Hate} {Speech}, {Silencing} {Drag} {Queens}? {Artificial} {Intelligence} in {Content} {Moderation} and {Risks} to {LGBTQ} {Voices} {Online}}.
+\newblock \bibinfo{journal}{\emph{Sexuality \& Culture}} \bibinfo{volume}{25}, \bibinfo{number}{2} (\bibinfo{date}{April} \bibinfo{year}{2021}), \bibinfo{pages}{700--732}.
+\newblock
+\showISSN{1936-4822}
+\urldef\tempurl%
+\url{https://doi.org/10.1007/s12119-020-09790-w}
+\showDOI{\tempurl}
+
+
+\bibitem[Gallegos et~al\mbox{.}(2024)]%
+        {gallegos_bias_2024}
+\bibfield{author}{\bibinfo{person}{Isabel~O. Gallegos}, \bibinfo{person}{Ryan~A. Rossi}, \bibinfo{person}{Joe Barrow}, \bibinfo{person}{Md~Mehrab Tanjim}, \bibinfo{person}{Sungchul Kim}, \bibinfo{person}{Franck Dernoncourt}, \bibinfo{person}{Tong Yu}, \bibinfo{person}{Ruiyi Zhang}, {and} \bibinfo{person}{Nesreen~K. Ahmed}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Bias and {Fairness} in {Large} {Language} {Models}: {A} {Survey}}.
+\newblock \bibinfo{journal}{\emph{Computational Linguistics}} \bibinfo{volume}{50}, \bibinfo{number}{3} (\bibinfo{date}{Sept.} \bibinfo{year}{2024}), \bibinfo{pages}{1097--1179}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1162/coli_a_00524}
+\showDOI{\tempurl}
+\newblock
+\shownote{Place: Cambridge, MA Publisher: MIT Press}.
+
+
+\bibitem[Gillespie(2020)]%
+        {gillespie_content_2020}
+\bibfield{author}{\bibinfo{person}{Tarleton Gillespie}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Content moderation, {AI}, and the question of scale}.
+\newblock \bibinfo{journal}{\emph{Big Data \& Society}} \bibinfo{volume}{7}, \bibinfo{number}{2} (\bibinfo{date}{July} \bibinfo{year}{2020}), \bibinfo{pages}{2053951720943234}.
+\newblock
+\showISSN{2053-9517}
+\urldef\tempurl%
+\url{https://doi.org/10.1177/2053951720943234}
+\showDOI{\tempurl}
+\newblock
+\shownote{Publisher: SAGE Publications Ltd}.
+
+
+\bibitem[Giunchiglia(1993)]%
+        {giunchiglia_contextual_1993}
+\bibfield{author}{\bibinfo{person}{Fausto Giunchiglia}.} \bibinfo{year}{1993}\natexlab{}.
+\newblock \showarticletitle{Contextual {Reasoning}}.
+\newblock \bibinfo{journal}{\emph{Epistemologia, special issue on I Linguaggi e le Macchine}}  \bibinfo{volume}{16} (\bibinfo{year}{1993}), \bibinfo{pages}{345--364}.
+\newblock
+\urldef\tempurl%
+\url{https://iris.unitn.it/handle/11572/52396}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{Accepted: 2015-04-21T15:49:03Z}.
+
+
+\bibitem[Giunchiglia et~al\mbox{.}(2023)]%
+        {giunchiglia_one_2023}
+\bibfield{author}{\bibinfo{person}{Fausto Giunchiglia}, \bibinfo{person}{Khuyagbaatar Batsuren}, {and} \bibinfo{person}{Abed Alhakim~Freihat}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{One {World} - {Seven} {Thousand} {Languages} ({Best} {Paper} {Award}, {Third} {Place})}. In \bibinfo{booktitle}{\emph{Computational {Linguistics} and {Intelligent} {Text} {Processing}}}, \bibfield{editor}{\bibinfo{person}{Alexander Gelbukh}} (Ed.). \bibinfo{publisher}{Springer Nature Switzerland}, \bibinfo{address}{Cham}, \bibinfo{pages}{220--235}.
+\newblock
+\showISBNx{978-3-031-23793-5}
+\urldef\tempurl%
+\url{https://doi.org/10.1007/978-3-031-23793-5_19}
+\showDOI{\tempurl}
+
+
+\bibitem[Gomez et~al\mbox{.}(2024)]%
+        {gomez_algorithmic_2024}
+\bibfield{author}{\bibinfo{person}{Juan~Felipe Gomez}, \bibinfo{person}{Caio Machado}, \bibinfo{person}{Lucas~Monteiro Paes}, {and} \bibinfo{person}{Flavio Calmon}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Algorithmic {Arbitrariness} in {Content} {Moderation}}. In \bibinfo{booktitle}{\emph{The 2024 {ACM} {Conference} on {Fairness}, {Accountability}, and {Transparency}}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{Rio de Janeiro Brazil}, \bibinfo{pages}{2234--2253}.
+\newblock
+\showISBNx{979-8-4007-0450-5}
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3630106.3659036}
+\showDOI{\tempurl}
+
+
+\bibitem[Goodman and Frank(2016)]%
+        {goodman_pragmatic_2016}
+\bibfield{author}{\bibinfo{person}{Noah~D. Goodman} {and} \bibinfo{person}{Michael~C. Frank}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Pragmatic {Language} {Interpretation} as {Probabilistic} {Inference}}.
+\newblock \bibinfo{journal}{\emph{Trends in Cognitive Sciences}} \bibinfo{volume}{20}, \bibinfo{number}{11} (\bibinfo{date}{Nov.} \bibinfo{year}{2016}), \bibinfo{pages}{818--829}.
+\newblock
+\showISSN{1364-6613}
+\urldef\tempurl%
+\url{https://doi.org/10.1016/j.tics.2016.08.005}
+\showDOI{\tempurl}
+
+
+\bibitem[Helsper and Smahel(2020)]%
+        {helsper_excessive_2020}
+\bibfield{author}{\bibinfo{person}{Ellen~Johanna Helsper} {and} \bibinfo{person}{David Smahel}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Excessive internet use by young {Europeans}: psychological vulnerability and digital literacy?}
+\newblock \bibinfo{journal}{\emph{Information, Communication \& Society}} \bibinfo{volume}{23}, \bibinfo{number}{9} (\bibinfo{date}{July} \bibinfo{year}{2020}), \bibinfo{pages}{1255--1273}.
+\newblock
+\showISSN{1369-118X}
+\urldef\tempurl%
+\url{https://doi.org/10.1080/1369118X.2018.1563203}
+\showDOI{\tempurl}
+\newblock
+\shownote{Publisher: Routledge \_eprint: https://doi.org/10.1080/1369118X.2018.1563203}.
+
+
+\bibitem[Hussein and Aleqabie(2023)]%
+        {hussein_cyberbullying_2023}
+\bibfield{author}{\bibinfo{person}{Fatima N.~Ali Hussein} {and} \bibinfo{person}{Hiba~J. Aleqabie}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Cyberbullying {Detection} on {Social} {Media}: {A} {Brief} {Survey}}. In \bibinfo{booktitle}{\emph{2023 {Second} {International} {Conference} on {Advanced} {Computer} {Applications} ({ACA})}}. \bibinfo{pages}{1--6}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/ACA57612.2023.10346758}
+\showDOI{\tempurl}
+
+
+\bibitem[Höfrová et~al\mbox{.}(2024)]%
+        {hofrova_systematic_2024}
+\bibfield{author}{\bibinfo{person}{Alena Höfrová}, \bibinfo{person}{Venera Balidemaj}, {and} \bibinfo{person}{Mark~A. Small}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{A systematic literature review of education for {Generation} {Alpha}}.
+\newblock \bibinfo{journal}{\emph{Discover Education}} \bibinfo{volume}{3}, \bibinfo{number}{1} (\bibinfo{date}{Aug.} \bibinfo{year}{2024}), \bibinfo{pages}{125}.
+\newblock
+\showISSN{2731-5525}
+\urldef\tempurl%
+\url{https://doi.org/10.1007/s44217-024-00218-3}
+\showDOI{\tempurl}
+
+
+\bibitem[{Institute for the Protection and Security of the Citizen (Joint Research Centre)} and Chaudron(2015)]%
+        {institute_for_the_protection_and_security_of_the_citizen_joint_research_centre_young_2015}
+\bibfield{author}{\bibinfo{person}{{Institute for the Protection and Security of the Citizen (Joint Research Centre)}} {and} \bibinfo{person}{Stéphane Chaudron}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Young children (0-8) and digital technology: a qualitative exploratory study across seven countries}}.
+\newblock \bibinfo{type}{{T}echnical {R}eport}. \bibinfo{institution}{Publications Office of the European Union}.
+\newblock
+\urldef\tempurl%
+\url{https://data.europa.eu/doi/10.2788/00749}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Keidar et~al\mbox{.}(2022)]%
+        {keidar_slangvolution_2022}
+\bibfield{author}{\bibinfo{person}{Daphna Keidar}, \bibinfo{person}{Andreas Opedal}, \bibinfo{person}{Zhijing Jin}, {and} \bibinfo{person}{Mrinmaya Sachan}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Slangvolution: {A} {Causal} {Analysis} of {Semantic} {Change} and {Frequency} {Dynamics} in {Slang}}. In \bibinfo{booktitle}{\emph{Proceedings of the 60th {Annual} {Meeting} of the {Association} for {Computational} {Linguistics} ({Volume} 1: {Long} {Papers})}}, \bibfield{editor}{\bibinfo{person}{Smaranda Muresan}, \bibinfo{person}{Preslav Nakov}, {and} \bibinfo{person}{Aline Villavicencio}} (Eds.). \bibinfo{publisher}{Association for Computational Linguistics}, \bibinfo{address}{Dublin, Ireland}, \bibinfo{pages}{1422--1442}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.18653/v1/2022.acl-long.101}
+\showDOI{\tempurl}
+
+
+\bibitem[Kowalski and Limber(2007)]%
+        {kowalski_electronic_2007}
+\bibfield{author}{\bibinfo{person}{Robin~M. Kowalski} {and} \bibinfo{person}{Susan~P. Limber}.} \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Electronic {Bullying} {Among} {Middle} {School} {Students}}.
+\newblock \bibinfo{journal}{\emph{Journal of Adolescent Health}} \bibinfo{volume}{41}, \bibinfo{number}{6, Supplement} (\bibinfo{date}{Dec.} \bibinfo{year}{2007}), \bibinfo{pages}{S22--S30}.
+\newblock
+\showISSN{1054-139X}
+\urldef\tempurl%
+\url{https://doi.org/10.1016/j.jadohealth.2007.08.017}
+\showDOI{\tempurl}
+
+
+\bibitem[Malević(2022)]%
+        {malevic_role_2022}
+\bibfield{author}{\bibinfo{person}{Mislav Malević}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \emph{\bibinfo{title}{The role of gaming in vocabulary acquisition}}.
+\newblock info:eu-repo/semantics/{masterThesis}. \bibinfo{school}{University of Zagreb. Faculty of Humanities and Social Sciences. Department of English language and literature}.
+\newblock
+\urldef\tempurl%
+\url{https://urn.nsk.hr/urn:nbn:hr:131:331660}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Mehta et~al\mbox{.}(2020)]%
+        {mehta_detecting_2020}
+\bibfield{author}{\bibinfo{person}{Virendra Mehta}, \bibinfo{person}{Fabio Casati}, \bibinfo{person}{Gopal Sarda}, \bibinfo{person}{Sagar Davasam}, {and} \bibinfo{person}{Kannan Govindarajan}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Detecting {Feature} {Eligibility} {Illusions} in {Enterprise} \{{AI}\} {Autopilots}}.
+\newblock
+\urldef\tempurl%
+\url{https://www.usenix.org/conference/opml20/presentation/casati}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Mehta et~al\mbox{.}(2023)]%
+        {mehta_multilingual_2023}
+\bibfield{author}{\bibinfo{person}{Virendra Mehta}, \bibinfo{person}{Joao Monteiro}, \bibinfo{person}{Tosten Scholak}, {and} \bibinfo{person}{David Vazquez}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Multilingual {Code} {Retrieval} {Without} {Paired} {Data}: {A} {New} {Benchmark} and {Experiments}}. In \bibinfo{booktitle}{\emph{{ICLR} {DL4C} {Workshop}}}.
+\newblock
+
+
+\bibitem[Mehta et~al\mbox{.}(2025)]%
+        {mehta_aurora-m_2025}
+\bibfield{author}{\bibinfo{person}{Virendra Mehta}, \bibinfo{person}{Taishi Nakamura}, \bibinfo{person}{Mayank Mishra}, \bibinfo{person}{Simone Tedeschi}, \bibinfo{person}{Yekun Chai}, \bibinfo{person}{Jason~T. Stillerman}, \bibinfo{person}{Felix Friedrich}, \bibinfo{person}{Prateek Yadav}, \bibinfo{person}{Tanmay Laud}, \bibinfo{person}{Vu~Minh Chien}, \bibinfo{person}{Terry~Yue Zhuo}, \bibinfo{person}{Diganta Misra}, \bibinfo{person}{Ben Bogin}, \bibinfo{person}{Xuan-Son Vu}, \bibinfo{person}{Marzena Karpinska}, \bibinfo{person}{Arnav~Varma Dantuluri}, \bibinfo{person}{Wojciech Kusa}, \bibinfo{person}{Tommaso Furlanello}, \bibinfo{person}{Rio Yokota}, \bibinfo{person}{Niklas Muennighoff}, \bibinfo{person}{Suhas Pai}, \bibinfo{person}{Tosin Adewumi}, \bibinfo{person}{Veronika Laippala}, \bibinfo{person}{Xiaozhe Yao}, \bibinfo{person}{Adalberto~Barbosa Junior}, \bibinfo{person}{Aleksandr Drozd}, \bibinfo{person}{Jordan Clive}, \bibinfo{person}{Kshitij Gupta}, \bibinfo{person}{Liangyu Chen},
+  \bibinfo{person}{Qi Sun}, \bibinfo{person}{Ken Tsui}, \bibinfo{person}{Nour Moustafa-Fahmy}, \bibinfo{person}{Nicolo Monti}, \bibinfo{person}{Tai Dang}, \bibinfo{person}{Ziyang Luo}, \bibinfo{person}{Tien-Tung Bui}, \bibinfo{person}{Roberto Navigli}, \bibinfo{person}{Matthew Blumberg}, \bibinfo{person}{Victor May}, \bibinfo{person}{Hiep Nguyen}, {and} \bibinfo{person}{Sampo Pyysalo}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Aurora-{M}: {Open} {Source} {Continual} {Pre}-training for {Multilingual} {Language} and {Code}}. In \bibinfo{booktitle}{\emph{Proceedings of the 31st {International} {Conference} on {Computational} {Linguistics}: {Industry} {Track}}}, \bibfield{editor}{\bibinfo{person}{Owen Rambow}, \bibinfo{person}{Leo Wanner}, \bibinfo{person}{Marianna Apidianaki}, \bibinfo{person}{Hend Al-Khalifa}, \bibinfo{person}{Barbara~Di Eugenio}, \bibinfo{person}{Steven Schockaert}, \bibinfo{person}{Kareem Darwish}, {and} \bibinfo{person}{Apoorv Agarwal}} (Eds.). \bibinfo{publisher}{Association for Computational Linguistics}, \bibinfo{address}{Abu Dhabi, UAE}, \bibinfo{pages}{656--678}.
+\newblock
+\urldef\tempurl%
+\url{https://aclanthology.org/2025.coling-industry.56/}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Mehta(2011)]%
+        {mehta_handling_2011}
+\bibfield{author}{\bibinfo{person}{Virendra~Kumar Mehta}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \bibinfo{title}{Handling caught exceptions}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://patents.google.com/patent/US7877740B2/en}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Mehta and Mannarswamy(2011)]%
+        {mehta_system_2011}
+\bibfield{author}{\bibinfo{person}{Virendra~Kumar Mehta} {and} \bibinfo{person}{Sandya~S. Mannarswamy}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \bibinfo{title}{System and method for dynamic instrumentation}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://patents.google.com/patent/US7926042B2/en}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Mei et~al\mbox{.}(2024)]%
+        {mei_slang_2024}
+\bibfield{author}{\bibinfo{person}{Lingrui Mei}, \bibinfo{person}{Shenghua Liu}, \bibinfo{person}{Yiwei Wang}, \bibinfo{person}{Baolong Bi}, {and} \bibinfo{person}{Xueqi Cheng}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{SLANG}: {New} {Concept} {Comprehension} of {Large} {Language} {Models}}. In \bibinfo{booktitle}{\emph{Proceedings of the 2024 {Conference} on {Empirical} {Methods} in {Natural} {Language} {Processing}}}, \bibfield{editor}{\bibinfo{person}{Yaser Al-Onaizan}, \bibinfo{person}{Mohit Bansal}, {and} \bibinfo{person}{Yun-Nung Chen}} (Eds.). \bibinfo{publisher}{Association for Computational Linguistics}, \bibinfo{address}{Miami, Florida, USA}, \bibinfo{pages}{12558--12575}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.18653/v1/2024.emnlp-main.698}
+\showDOI{\tempurl}
+
+
+\bibitem[Mylonas et~al\mbox{.}(2025)]%
+        {mylonas_online_2025}
+\bibfield{author}{\bibinfo{person}{Nikolaos Mylonas}, \bibinfo{person}{Nikolaos Stylianou}, \bibinfo{person}{Despoina Chatzakou}, \bibinfo{person}{Theoni Spathi}, \bibinfo{person}{Stefanos Alevizos}, \bibinfo{person}{Annika Drandaki}, \bibinfo{person}{Alexandros Koufakis}, \bibinfo{person}{George Kalpakis}, \bibinfo{person}{Theodora Tsikrika}, {and} \bibinfo{person}{Stefanos Vrochidis}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Online {Child} {Grooming} {Detection}: {Challenges} and {Future} {Directions}}.
+\newblock In \bibinfo{booktitle}{\emph{Paradigms on {Technology} {Development} for {Security} {Practitioners}}}, \bibfield{editor}{\bibinfo{person}{Ilias Gkotsis}, \bibinfo{person}{Dimitrios Kavallieros}, \bibinfo{person}{Nikolai Stoianov}, \bibinfo{person}{Stefanos Vrochidis}, \bibinfo{person}{Dimitrios Diagourtas}, {and} \bibinfo{person}{Babak Akhgar}} (Eds.). \bibinfo{publisher}{Springer Nature Switzerland}, \bibinfo{address}{Cham}, \bibinfo{pages}{237--247}.
+\newblock
+\showISBNx{978-3-031-62083-6}
+\urldef\tempurl%
+\url{https://doi.org/10.1007/978-3-031-62083-6_19}
+\showDOI{\tempurl}
+
+
+\bibitem[Oksanen et~al\mbox{.}(2014)]%
+        {oksanen_exposure_2014}
+\bibfield{author}{\bibinfo{person}{Atte Oksanen}, \bibinfo{person}{James Hawdon}, \bibinfo{person}{Emma Holkeri}, \bibinfo{person}{Matti Näsi}, {and} \bibinfo{person}{Pekka Räsänen}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Exposure to {Online} {Hate} among {Young} {Social} {Media} {Users}}.
+\newblock In \bibinfo{booktitle}{\emph{Soul of {Society}: {A} {Focus} on the {Lives} of {Children} \& {Youth}}}. Vol.~\bibinfo{volume}{18}. \bibinfo{publisher}{Emerald Group Publishing Limited}, \bibinfo{pages}{253--273}.
+\newblock
+\showISBNx{978-1-78441-060-5}
+\urldef\tempurl%
+\url{https://doi.org/10.1108/S1537-466120140000018021}
+\showDOI{\tempurl}
+\newblock
+\shownote{ISSN: 1537-4661}.
+
+
+\bibitem[Petrova and Vasichkina(2021)]%
+        {petrova_impact_2021}
+\bibfield{author}{\bibinfo{person}{Yulia~Andreevna Petrova} {and} \bibinfo{person}{Olga~Nikolaevna Vasichkina}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{The impact of the development of information technology tools of communication on digital culture and {Internet} slang}.
+\newblock \bibinfo{journal}{\emph{SHS Web of Conferences}}  \bibinfo{volume}{101} (\bibinfo{year}{2021}), \bibinfo{pages}{01002}.
+\newblock
+\showISSN{2261-2424}
+\urldef\tempurl%
+\url{https://doi.org/10.1051/shsconf/202110101002}
+\showDOI{\tempurl}
+\newblock
+\shownote{Publisher: EDP Sciences}.
+
+
+\bibitem[Rachmijati and Cahyati(2024)]%
+        {rachmijati_know_2024}
+\bibfield{author}{\bibinfo{person}{Cynantia Rachmijati} {and} \bibinfo{person}{Sri~Supiah Cahyati}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Know {Your} {Skibidi}: {Navigating} {Gen} {Alpha}’s {Slang} {Types} and {Trend} on {Social} {Media} {X}}.
+\newblock \bibinfo{journal}{\emph{International Conference On Research And Development (ICORAD)}} \bibinfo{volume}{3}, \bibinfo{number}{2} (\bibinfo{date}{Dec.} \bibinfo{year}{2024}), \bibinfo{pages}{392--400}.
+\newblock
+\showISSN{2828-4925}
+\urldef\tempurl%
+\url{https://doi.org/10.47841/icorad.v3i2.219}
+\showDOI{\tempurl}
+\newblock
+\shownote{Number: 2}.
+
+
+\bibitem[Sun et~al\mbox{.}(2024)]%
+        {sun_toward_2024}
+\bibfield{author}{\bibinfo{person}{Zhewei Sun}, \bibinfo{person}{Qian Hu}, \bibinfo{person}{Rahul Gupta}, \bibinfo{person}{Richard Zemel}, {and} \bibinfo{person}{Yang Xu}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Toward {Informal} {Language} {Processing}: {Knowledge} of {Slang} in {Large} {Language} {Models}}. In \bibinfo{booktitle}{\emph{Proceedings of the 2024 {Conference} of the {North} {American} {Chapter} of the {Association} for {Computational} {Linguistics}: {Human} {Language} {Technologies} ({Volume} 1: {Long} {Papers})}}, \bibfield{editor}{\bibinfo{person}{Kevin Duh}, \bibinfo{person}{Helena Gomez}, {and} \bibinfo{person}{Steven Bethard}} (Eds.). \bibinfo{publisher}{Association for Computational Linguistics}, \bibinfo{address}{Mexico City, Mexico}, \bibinfo{pages}{1683--1701}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.18653/v1/2024.naacl-long.94}
+\showDOI{\tempurl}
+
+
+\bibitem[Sun and Xu(2022)]%
+        {sun_tracing_2022}
+\bibfield{author}{\bibinfo{person}{Zhewei Sun} {and} \bibinfo{person}{Yang Xu}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Tracing {Semantic} {Variation} in {Slang}}. In \bibinfo{booktitle}{\emph{Proceedings of the 2022 {Conference} on {Empirical} {Methods} in {Natural} {Language} {Processing}}}, \bibfield{editor}{\bibinfo{person}{Yoav Goldberg}, \bibinfo{person}{Zornitsa Kozareva}, {and} \bibinfo{person}{Yue Zhang}} (Eds.). \bibinfo{publisher}{Association for Computational Linguistics}, \bibinfo{address}{Abu Dhabi, United Arab Emirates}, \bibinfo{pages}{1299--1313}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.18653/v1/2022.emnlp-main.84}
+\showDOI{\tempurl}
+
+
+\bibitem[Turschak(2024)]%
+        {turschak_gen_2024}
+\bibfield{author}{\bibinfo{person}{Grace Turschak}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{Gen {Alpha} is developing slang strangely fast}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://www.technicianonline.com/opinion/opinion-gen-alpha-is-developing-slang-strangely-fast/article_8dd9a3b6-64c0-11ef-b8fb-07e81cf41423.html}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Wang et~al\mbox{.}(2024)]%
+        {wang_role_2024}
+\bibfield{author}{\bibinfo{person}{Runyu Wang}, \bibinfo{person}{Tun Lu}, \bibinfo{person}{Peng Zhang}, {and} \bibinfo{person}{Ning Gu}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{Role {Identification} based {Method} for {Cyberbullying} {Analysis} in {Social} {Edge} {Computing}}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.26599/TST.2024.9010066}
+\showDOI{\tempurl}
+\newblock
+\shownote{arXiv:2408.03502 [cs]}.
+
+
+\bibitem[Whittle et~al\mbox{.}(2013)]%
+        {whittle_review_2013}
+\bibfield{author}{\bibinfo{person}{Helen Whittle}, \bibinfo{person}{Catherine Hamilton-Giachritsis}, \bibinfo{person}{Anthony Beech}, {and} \bibinfo{person}{Guy Collings}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{A review of young people's vulnerabilities to online grooming}.
+\newblock \bibinfo{journal}{\emph{Aggression and Violent Behavior}} \bibinfo{volume}{18}, \bibinfo{number}{1} (\bibinfo{date}{Jan.} \bibinfo{year}{2013}), \bibinfo{pages}{135--146}.
+\newblock
+\showISSN{1359-1789}
+\urldef\tempurl%
+\url{https://doi.org/10.1016/j.avb.2012.11.008}
+\showDOI{\tempurl}
+
+
+\bibitem[Wright(2024)]%
+        {wright_role_2024}
+\bibfield{author}{\bibinfo{person}{Michelle~F. Wright}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{The {Role} of {Parental} {Mediation} and {Age} in the {Associations} between {Cyberbullying} {Victimization} and {Bystanding} and {Children}’s and {Adolescents}’ {Depression}}.
+\newblock \bibinfo{journal}{\emph{Children}} \bibinfo{volume}{11}, \bibinfo{number}{7} (\bibinfo{date}{July} \bibinfo{year}{2024}), \bibinfo{pages}{777}.
+\newblock
+\showISSN{2227-9067}
+\urldef\tempurl%
+\url{https://doi.org/10.3390/children11070777}
+\showDOI{\tempurl}
+\newblock
+\shownote{Number: 7 Publisher: Multidisciplinary Digital Publishing Institute}.
+
+
+\bibitem[Łosiak Pilch et~al\mbox{.}(2022)]%
+        {losiak-pilch_cyberbullying_2022}
+\bibfield{author}{\bibinfo{person}{Julia Łosiak Pilch}, \bibinfo{person}{Paweł Grygiel}, \bibinfo{person}{Barbara Ostafińska-Molik}, {and} \bibinfo{person}{Ewa Wysocka}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Cyberbullying and its protective and risk factors among {Polish} adolescents}.
+\newblock \bibinfo{journal}{\emph{Current Issues in Personality Psychology}} \bibinfo{volume}{10}, \bibinfo{number}{3} (\bibinfo{date}{Jan.} \bibinfo{year}{2022}), \bibinfo{pages}{190--204}.
+\newblock
+\showISSN{2353-4192}
+\urldef\tempurl%
+\url{https://doi.org/10.5114/cipp.2021.111404}
+\showDOI{\tempurl}
+
+
+\end{thebibliography}
