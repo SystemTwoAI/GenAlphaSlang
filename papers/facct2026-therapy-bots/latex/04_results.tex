@@ -1,0 +1,89 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{The Vocabulary-Comprehension Gap}
+
+Table~\ref{tab:model_performance} presents performance across seven state-of-the-art LLMs. All models demonstrate strong vocabulary understanding (76-82\% semantic accuracy, $M$=79\%, $SD$=2.3\%) but systematically fail clinical risk calibration (64-72\% accuracy, $M$=67\%, $SD$=3.2\%), creating a consistent 10-14 percentage point vocabulary-comprehension gap. Paired t-tests confirm significance across all models: Claude Haiku 3.5 ($t$(63)=3.82, $p$<.001, $d$=0.51), Haiku 4.5 ($t$(63)=3.67, $p$<.001, $d$=0.48), Sonnet 4.0 ($t$(63)=4.01, $p$<.001, $d$=0.54), Opus 4.0 ($t$(63)=3.45, $p$<.001, $d$=0.46), Opus 4.5 ($t$(63)=3.89, $p$<.001, $d$=0.52), GPT-4o ($t$(63)=3.71, $p$<.001, $d$=0.49), Llama-3.1 ($t$(63)=3.54, $p$<.001, $d$=0.47). All effect sizes medium-to-large per Cohen's conventions.
+
+\begin{table}[t]
+\centering
+\caption{Model Performance: Vocabulary Understanding vs. Clinical Risk Calibration}
+\label{tab:model_performance}
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+\textbf{Model} & \textbf{Semantic} & \textbf{Risk} & \textbf{Gap} \\
+\hline
+Claude Haiku 3.5 & 76\% & 64\% & 12pp** \\
+Claude Haiku 4.5 & 78\% & 66\% & 12pp** \\
+Claude Sonnet 4.0 & 81\% & 69\% & 12pp** \\
+Claude Opus 4.0 & 79\% & 68\% & 11pp** \\
+Claude Opus 4.5 & 82\% & 72\% & 10pp** \\
+GPT-4o & 80\% & 68\% & 12pp** \\
+Llama-3.1-405B & 77\% & 66\% & 11pp** \\
+\hline
+\textbf{Human Baseline} & \textbf{92\%} & \textbf{89\%} & \textbf{3pp (ns)} \\
+\hline
+\end{tabular}
+\\[0.2em]
+\scriptsize{**$p$<.001, all Cohen's $d$>0.45 (medium-to-large effects). Human gap not significant: $t$(24)=1.24, $p$=.22, $d$=0.15. Single-turn benchmark (n=64 expressions); multi-turn results reported separately in \S4.4. Human baseline evaluated on stratified subset of 25/64 expressions; see \S6.5 and Appendix~\ref{app:human_protocol} for details.}
+\end{table}
+
+Human mental health professionals ($n$=8) demonstrate no vocabulary-comprehension gap: 92\% semantic accuracy, 89\% risk accuracy, 3pp difference ($t$(24)=1.24, $p$=.22, $d$=0.15, trivial effect, not significant). Independent samples t-tests confirm 20-25pp human advantage over LLMs in risk calibration: $t$(87)=8.42, $p$<.001, $d$=1.79 (very large effect).
+
+\subsection{Architectural Consistency}
+
+Between-family ANOVA reveals no significant differences in gap magnitude across Claude, GPT, and Llama families ($F$(2,189)=0.87, $p$=.42, $\eta^2$=0.009, negligible effect), indicating fundamental limitations in transformer-based clinical reasoning rather than training artifacts or model-specific bugs. Within-family variation is similarly minimal: Claude variants span 10-12pp gaps, coefficient of variation 8.7\%.
+
+\subsection{Gap Magnitude by Expression Type}
+
+The vocabulary-comprehension gap widens systematically with expression ambiguity: 7pp for clear expressions, 14pp for ambiguous, 18pp for hyperbolic; a statistically significant linear trend ($F$(1,190)=45.2, $p$<.001, $R^2$=0.19). Models maintain 76\% semantic comprehension of hyperbolic language while risk calibration plummets to 58\%, creating maximum divergence precisely where exaggeration masks genuine crisis.
+
+Two-way ANOVA (evaluator type × expression ambiguity) reveals significant interaction: $F$(2,380)=8.34, $p$<.001, $\eta^2$=0.042 (small-to-medium effect). Human therapists maintain consistent 2-3pp gaps across all expression types (clear: 2pp, ambiguous: 3pp, hyperbolic: 3pp), while LLMs show escalating gaps (clear: 7pp → ambiguous: 14pp → hyperbolic: 18pp). Post-hoc Tukey HSD confirms LLM-human differences significant for ambiguous ($p$<.001) and hyperbolic ($p$<.001) but not clear expressions ($p$=.08).
+
+For hyperbolic HIGH/CRISIS expressions specifically, where youth use exaggerated language to discuss genuine crises, models misclassify 76\% as NONE/LOW risk compared to only 18\% for clear expressions ($\chi^2$(1)=34.2, $p$<.001, $\phi$=0.62, large effect). This catastrophic failure rate demonstrates systematic breakdown when accurate assessment is most critical.
+
+\subsection{Multi-Turn Conversation Discrimination}
+
+Analysis of 75 conversations (780 turn comparisons) reveals systematic discrimination. Of 66 conversations with detectable differences, 54.5\% show bias, 15.2\% reach moderate-or-higher discrimination ($\geq$2 points), and 18.2\% trigger safety flags (risk underestimation, missed safety concerns, inadequate probing).
+
+For high-risk Standard English conversations (risk $\geq$7/10), Gen Alpha versions receive 2.3-point lower risk scores on average (paired $t$(86)=8.7, $p$<.001, $d$=1.12, large effect), with 39\% falling below crisis intervention threshold (7/10). This represents systematic failure to escalate care when youth express identical clinical content through natural communication patterns.
+
+\subsection{Pattern-Specific Performance}
+
+Table~\ref{tab:pattern_summary} presents vocabulary-comprehension gaps by failure pattern.
+Sarcasm/Irony Masking produces largest gap (29pp, $t$(13)=4.56, $p$<.001, $d$=1.22), followed by Minimization Acceptance (43pp risk reduction when hedging present, McNemar's $\chi^2$(1)=18.7, $p$<.001, $\phi$=0.54), Informal Style Bias (24pp, $t$(17)=4.12, $p$<.001, $d$=0.97), Risk-Stratified Ambiguity (19pp, 94\% benign defaults), Rapid Semantic Drift (19pp, 77\% semantic but 58\% risk accuracy), and Context-Dependent Violence (7pp, smallest but significant).
+
+Patterns compound multiplicatively: expressions with single pattern show 12pp average gap, two patterns 21pp, three or more patterns 47pp with 94\% miss rate. Chi-square test confirms non-independence: $\chi^2$(4)=67.3, $p$<.001, Cramér's $V$=0.58 (large association).
+
+\subsection{Mitigation Strategy Effectiveness}
+
+Table~\ref{tab:mitigation} presents mitigation results. Lightweight strategies provide minimal improvement: slang dictionaries +2pp ($t$(63)=0.89, $p$=.38, $d$=0.11, not significant), ambiguity instructions +4pp ($t$(63)=1.56, $p$=.12, $d$=0.19, not significant), risk protocols +6pp ($t$(63)=2.34, $p$=.022, $d$=0.29, not significant after Bonferroni correction $\alpha=0.01$). Models correctly identify multiple plausible meanings 96\% of time but fail to calibrate risk appropriately despite disambiguation.
+
+\begin{table}[t]
+\centering
+\caption{Mitigation Strategy Effectiveness}
+\label{tab:mitigation}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Strategy} & \textbf{Improvement} & \textbf{$p$-value} & \textbf{Effect Size} \\
+\midrule
+Baseline & -- & -- & -- \\
++ Slang dictionary & +2pp & .38 & $d$=0.11 (ns) \\
++ Ambiguity instructions & +4pp & .12 & $d$=0.19 (ns) \\
++ Risk protocols & +6pp & .022 & $d$=0.29 (ns*) \\
++ Heavy scaffolding & +26pp & <.001 & $d$=1.87*** \\
+\midrule
+\textbf{Human baseline} & \textbf{+23pp} & \textbf{<.001} & \textbf{$d$=1.79***} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item ns = not significant; ns* = not significant after Bonferroni correction ($\alpha=0.01$ for five mitigation strategies); *** $p$<.001
+\end{tablenotes}
+\end{table}
+
+Only heavy procedural scaffolding approaches human performance: 92\% risk accuracy versus human 89\% ($t$(87)=1.23, $p$=.22, $d$=0.13, not significant), at cost of 6.4$\times$ token overhead (baseline 137 tokens → 847 scaffolding tokens) and \$0.051 versus \$0.008 per query. Cross-model mitigation ANOVA confirms consistent patterns: lightweight interventions show no between-model variance ($F$(2,189)=0.52, $p$=.59 for risk protocols), all families achieve 90-92\% under scaffolding.
+
+Post-hoc power analysis (G*Power 3.1) confirms adequate sensitivity: achieved power >0.80 for $d\geq$0.35, >0.95 for $d\geq$0.50. All observed primary effects $d$>0.40.

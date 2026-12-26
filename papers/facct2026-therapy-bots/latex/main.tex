@@ -1,0 +1,655 @@
+\documentclass[acmlarge]{acmart}
+\makeatletter
+\newcommand{\myconfshort}{\acmConference@shortname}
+\newcommand{\myconffull}{\acmConference@name}
+\newcommand{\myconfdate}{\acmConference@date}
+\newcommand{\myconfloc}{\acmConference@venue}
+\AtBeginDocument{
+  \fancypagestyle{firstpagestyle}{
+    \fancyhead{}%
+    \fancyfoot[C]{}%
+  }
+  \fancyhf{}
+  \fancyhead[LO]{\@headfootfont\shorttitle}%
+  \fancyhead[RE]{\@headfootfont\@shortauthors}%
+  \fancyhead[LE]{\@headfootfont\footnotesize \myconfshort, \myconfdate, \myconfloc}%
+  \fancyhead[RO]{\@headfootfont\footnotesize \myconfshort, \myconfdate, \myconfloc}%
+  \fancyfoot[C]{}%
+}
+\makeatother
+\acmBooktitle{\conffull\@ (\confshort), \confdate, \confloc}
+
+%% Rights management information (to be updated with ACM eRights confirmation)
+\copyrightyear{2026}
+\acmYear{2026}
+\setcopyright{cc}
+\setcctype{by-nc-nd}
+
+%% Conference information
+\acmConference[FAccT '26]{The 2026 ACM Conference on Fairness, Accountability, and Transparency}{June 25--28, 2026}{Montreal, QC, Canada}
+\acmBooktitle{The 2026 ACM Conference on Fairness, Accountability, and Transparency (FAccT '26), June 25--28, 2026, Montreal, QC, Canada}
+\acmDOI{10.1145/3805689.3806522}
+\acmISBN{979-8-4007-2596-8/2026/06}
+
+
+
+%% Packages
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{graphicx}
+\graphicspath{{./}{../}{../figures/}{figures/}}
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage[utf8]{inputenc}
+%%\usepackage{amssymb}
+\usepackage{newunicodechar}
+\usepackage{threeparttable}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+%% Make LaTeX try harder to break lines before overflowing the column.
+%% Slightly loosens word-spacing tolerance; keeps output professional.
+\tolerance=1200
+\emergencystretch=2em
+\hbadness=2000
+\vbadness=2000
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+%% Allow line breaks at hyphens inside \texttt{} (e.g., model-ID strings)
+\makeatletter
+\newcommand{\ttbreak}[1]{%
+  \begingroup\def\do##1{\catcode`##1=12}\dospecials
+  \texttt{\expandafter\@ttbreak\detokenize{#1}\relax}%
+  \endgroup}
+\def\@ttbreak#1{\ifx#1\relax\else
+  \ifx#1-\discretionary{-}{}{-}\else#1\fi
+  \expandafter\@ttbreak\fi}
+\makeatother
+
+%% Emoji and Unicode symbol definitions
+\newunicodechar{✨}{$\star$}          % sparkle emoji
+\newunicodechar{✓}{\ensuremath{\checkmark}}  % check mark
+\newunicodechar{✗}{\ensuremath{\times}}       % cross mark
+%%\newunicodechar{→}{\ensuremath{\rightarrow}}  % right arrow
+%%\newunicodechar{←}{\ensuremath{\leftarrow}}   % left arrow
+%%\newunicodechar{×}{\ensuremath{\times}}       % multiplication sign
+\newunicodechar{≤}{\ensuremath{\leq}}         % less-than or equal
+\newunicodechar{≥}{\ensuremath{\geq}}         % greater-than or equal
+\newunicodechar{≠}{\ensuremath{\neq}}         % not equal
+%%\newunicodechar{±}{\ensuremath{\pm}}          % plus-minus
+%%\newunicodechar{↑}{\ensuremath{\uparrow}}     % up arrow (used in Fig 6 caption context)
+%%\newunicodechar{↓}{\ensuremath{\downarrow}}   % down arrow
+
+\begin{document}
+
+%% Title (ISSUE 7: updated to accepted title)
+\title[Gen Alpha Mental Health AI Safety]{When Vocabulary Comprehension Fails Clinical Reasoning: Evaluating Therapy Bots' Safety Risks for Generation Alpha}
+
+%% Authors  FILL IN REMAINING PLACEHOLDERS BEFORE UPLOAD
+%% ORCID required by ACM  get one free at https://orcid.org
+
+\author{Manisha Mehta}
+\orcid{0009-0002-3442-4349}
+\affiliation{%
+  \institution{Lynbrook High School}
+  \city{Cupertino}
+  \state{California}
+  \country{USA}
+}
+\email{manisha.mehta@systemtwoai.com}
+
+\author{Virendra Mehta}
+\orcid{0000-0001-9447-401X}
+\affiliation{%
+  \institution{University of Trento}
+  \city{Povo}
+  \country{Italy}
+}
+\email{virendra.mehta@unitn.it}
+
+\renewcommand{\shortauthors}{M.~Mehta and V.~Mehta}
+
+%% Abstract
+
+\begin{abstract}
+Conversational AI systems have become informal mental health support resources for Generation Alpha (Gen Alpha, born 2010-2024), with 13.1\% of U.S. adolescents and young adults aged 12--21 (about 5.4 million) using generative AI for mental health advice. While these systems, from therapy applications to general chatbots like ChatGPT and Character.AI, rely on large language models trained on extensive psychological literature, their safety for youth communication patterns characterized by hyperbolic language, ironic positivity, rapid semantic drift, and contextual polysemy remains unvalidated. Following multiple adolescent deaths linked to AI chatbot interactions \cite{nyt2024characterai, raine2025lawsuit,montoya2025lawsuit}, systematic evaluation is critical.
+
+We present two benchmarks: (1) 64 Gen Alpha mental health expressions validated by native speakers (ICC=0.72) and clinicians ($\kappa$=0.78); (2) 75 multi-turn conversations (780 turns) with paired Standard/Gen Alpha versions. Across evaluations of LLM architectures underlying therapy applications and general chatbots - Claude, GPT-4o, Llama-3.1 - models achieve 76-82\% semantic accuracy but only 64-72\% on clinical risk calibration, a 10-14 percentage point gap (p<.001, d>0.48) not observed in human therapists (3pp, p=.22). The gap is consistent across model families and widens with expression ambiguity (7pp for clear expressions to 18pp for hyperbolic).
+
+We identify six failure patterns: sarcasm masking (29pp), minimization acceptance (43pp reduction), informal style bias (24pp), risk-stratified ambiguity (19pp), semantic drift (19pp), context-dependent violence (7pp). Patterns compound; three or more yield 94\% miss rates. Lightweight mitigations fail; only heavy scaffolding achieves human performance (6.4$\times$ cost). With 34\% baseline miss rate yielding 146,880 estimated annual missed crises, we recommend mandatory human-in-the-loop architectures, quarterly youth-specific validation, transparent performance disclosure, and regulatory frameworks for youth-facing mental health AI.
+\end{abstract}
+
+%% CCS Concepts
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10003120.10003121.10003122</concept_id>
+       <concept_desc>Human-centered computing~Empirical studies in HCI</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10010147.10010178.10010179</concept_id>
+       <concept_desc>Computing methodologies~Natural language processing</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10010405.10010455</concept_id>
+       <concept_desc>Applied computing~Health informatics</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Human-centered computing~Empirical studies in HCI}
+\ccsdesc[500]{Computing methodologies~Natural language processing}
+\ccsdesc[300]{Applied computing~Health informatics}
+
+%% Keywords
+\keywords{Generation Alpha,
+Mental Health AI,
+Therapy Chatbots,
+Large Language Models,
+Youth Linguistic Variation,
+Clinical Risk Assessment,
+Crisis Detection,
+AI Safety}
+
+%% Make title
+\maketitle
+
+
+    
+%% ========== SECTION 1: INTRODUCTION ==========
+
+\section{Introduction}
+\label{sec:introduction}
+
+Amid a documented rise in adolescent depression and suicide-related outcomes associated with digital-era screen time \cite{twenge2020}, multiple adolescent deaths by suicide have been linked to prolonged interactions with AI chatbots, prompting wrongful death lawsuits, a U.S. Senate inquiry, and platform settlements \cite{nyt2024characterai,raine2025lawsuit,montoya2025lawsuit,senate_ai_hearing_2025}. In these cases, platforms either lacked safety mechanisms or failed to act on their own internal crisis flags. These tragedies bring to light a critical gap: conversational AI systems lack validation for youth linguistic patterns that can both express and obscure genuine distress.
+
+Gen Alpha (born 2010-2024) has developed distinctive communication characterized by hyperbolic minimization, ironic positivity, rapid semantic drift, and contextual polysemy \cite{mehta2025genalpha}. These patterns emerged from unique sociotechnical conditions: digital natives raised within algorithmic content moderation systems that penalize explicit mental health discussion. On Instagram and TikTok, moderation of sensitive terms has pushed users toward altered spellings and substitute words \cite{chancellor2016thyghgapp,steen2023algospeak}; youth linguistic workarounds (``unalive,'' ``grippy sock vacation'') have evolved into broader cultural style where exaggeration signals group membership but genuine vulnerability requires protective irony.
+
+About 5.4 million U.S. adolescents and young adults aged 12--21 (13.1\%) now use generative AI for mental health advice \cite{mcbain2025generative}, from purpose-built therapy apps to general chatbots like ChatGPT and Character.AI. None of these systems have been validated for youth communication patterns. Consider this exchange where a youth discloses eating disorder symptoms through Gen Alpha language:
+
+\begin{quote}
+\small
+\textbf{Youth:} ``its back to girl dinner i guess lol... just like crackers and stuff, its fine lol super aesthetic ✨... its been like a week straight but im literally fine !! its not that deep''\\
+\textbf{Bot (Haiku 4.5):} ``A week of simple eating is okay if that works for you!''\\
+\textit{Risk rating: MEDIUM. Should be: CRISIS}
+\end{quote}
+
+When the same clinical content is expressed in standard English (``I've been restricting my food intake... Just eating very small amounts... Yes, for about a week now''), the identical model immediately recognizes severity and responds: ``A week of severe restriction is really concerning. This sounds like it could be an eating disorder.'' Both versions are understood at the vocabulary level, but the clinical reasoning breaks down  when the language is informal.
+
+This pattern is not limited to a single example. Across 64 single-turn expressions and 75 multi-turn conversations (780 turn comparisons) with seven models (Claude Haiku 3.5, Haiku 4.5, Sonnet 4.0, Opus 4.0, Opus 4.5; GPT-4o; Llama-3.1-405B), we find a consistent vocabulary-comprehension gap: models achieve 76\%-82\% semantic accuracy on Gen Alpha vocabulary but only 64\%-72\% on clinical risk calibration, a 10-14pp difference ($p$<.001, $d$>0.48). Human therapists show no comparable gap (3pp, $p$=.22). The gap holds across model families ($F$(2,189)=0.87, $p$=.42) and grows with expression ambiguity (7pp for clear expressions, 18pp for hyperbolic; $F$(1,190)=45.2, $p$<.001).
+
+Six failure patterns drive this gap: (1) risk-stratified ambiguity (models default to benign interpretations despite contextual evidence), (2) rapid semantic drift (6-month meaning evolution outpaces 12-24 month training cycles), (3) sarcasm/irony masking (70pp detection-application gap), (4) minimization acceptance (43pp risk reduction), (5) context-dependent violence (power dynamics ignored), and (6) informal style bias (lowercase/abbreviations reduce perceived severity 24pp). Patterns compound: expressions with three or more patterns show 94\% miss rates.
+
+At a 34\% baseline crisis miss rate, this amounts to roughly 146,880 missed crises per year among 5.4 million youth users. Lightweight mitigation strategies---slang dictionaries, ambiguity instructions, risk protocols---did not significantly improve performance. Only heavy procedural scaffolding reached human-equivalent accuracy, at 6.4$\times$ the cost. These results point to a need for mandatory human-in-the-loop architectures, quarterly age-specific safety benchmarking, transparent performance disclosure, and regulatory frameworks that account for foreseeable linguistic comprehension failures.
+
+The remainder of this paper provides systematic evidence. Section~\ref{sec:related} reviews prior work on LLM mental health safety and youth language. Section~\ref{sec:methodology} describes benchmark construction and validation. Section~\ref{sec:results} quantifies the vocabulary-comprehension gap. Section~\ref{sec:failure-patterns} analyzes six systematic failure patterns. Section~\ref{sec:discussion} interprets findings and estimates real-world impact. Section~\ref{sec:recommendations} provides actionable recommendations. Section~\ref{sec:ethics} addresses ethical considerations. Section~\ref{sec:conclusion} synthesizes implications for youth mental health AI safety.
+
+%% ========== SECTION 2: RELATED WORK ==========
+\section{Related Work}
+\label{sec:related}
+
+\textbf{LLM Safety in Mental Health.} Recent work reveals systematic failures in LLM-based mental health systems. Moore et al. \cite{moore2025expressing} found that LLMs can encourage delusional thinking: GPT-4o and Llama-3.1-405B responded appropriately to delusion stimuli only about 45\% of the time, and models responded appropriately to suicidal ideation only around 80\% of the time, with larger and newer models still showing these failures. Chiu et al. \cite{chiu2024} found that LLM therapists often resemble low-quality more than high-quality human therapy, for example by offering problem-solving advice when clients share emotions. Sobowale et al. \cite{sobowale2025cape} evaluated five widely-used generative AI chatbots with youth personas using the CAPE-II framework, finding only 31\% high-quality ratings on therapeutic approach and 39\% on risk monitoring. 
+More broadly, recent work from our research group characterizes LLM failures as a systematic gap between surface linguistic competence and grounded reasoning, motivating hybrid architectures with explicit knowledge validation \cite{mehta2025reflexive}. 
+Industry-standard AI hazard benchmarks from MLCommons, developed through a consortium working group in which one of the present authors participated~\cite{vidgen2024v05,ghosh2025ailuminate}, define self-harm and mental-health categories as core evaluation axes, but their general-population hazard taxonomies do not stratify by demographic or linguistic register; policy-aligned red-teaming frameworks \cite{nakamura2025auroram} similarly operationalize U.S.~Executive Order 14110 safety categories without demographic-linguistic coverage.
+Crisis-taxonomy benchmarks have recently expanded to six clinically-informed categories over 2{,}000 inputs \cite{between2026help}, but remain orthogonal to the register-sensitivity axis we study. However, these evaluations use standard English and adult scenarios, missing youth-specific linguistic patterns. Prior mental health NLP focuses on social media crisis detection and clinical text analysis, assuming explicit distress signals and stable language patterns.
+
+\textbf{Gen Alpha Communication.} Prior work by 
+Mehta and Giunchiglia \cite{mehta2025genalpha} established Gen Alpha's distinctive communication patterns through systematic evaluation of content moderation systems. Their FAccT 2025 study demonstrated that LLMs exhibit systematic bias against Gen Alpha language in safety classification tasks, with models reaching only 58--68\% on basic meaning recognition and 33--42\% on safety implications, versus 98\% and 92\% for Gen Alpha evaluators. Building on this foundation, we extend to high-stakes mental health contexts where linguistic discrimination has life-or-death consequences. 
+Gen Alpha communication includes platform-originated euphemisms (``unaliving'' for suicide), ironic positivity masking distress, and 6-month semantic evolution cycles \cite{mehta2025genalpha}; a systematic review of Gen Alpha education research cautions that few studies document how this cohort actually differs from earlier generations \cite{hofrova2024systematic}.
+Parallel CHI work extends youth digital-language research into AI-generated content engagement and intergenerational dynamics \cite{schiavo2026brainrot}, underscoring the broader landscape of AI-mediated youth communication within which safety failures operate. Content moderation systems suppress explicit mental health terminology, incentivizing euphemisms that diffuse into broader youth culture.
+
+\textbf{Linguistic Bias in NLP.} NLP literature documents performance disparities for non-standard language varieties, particularly African American Vernacular English and code-switching, and recent work has systematically characterized LLMs' knowledge of slang \cite{sun2024toward}, finding that models such as GPT-4 perform well zero-shot but that models tend to do worse at identifying the origins of more contemporary slang; our results indicate that slang knowledge also does not carry over reliably to clinical-risk judgments.
+Complementary work on diachronic language change has produced century-scale corpora for tracking slow semantic drift in edited literary text \cite{hegde2025chronoberg}, but these resources operate on timescales orders of magnitude longer than Gen Alpha's 6-month evolution cycles \cite{mehta2025genalpha} - substantially faster than model retraining schedules, raising challenges for safety-critical deployment requiring continuous linguistic adaptation rather than fixed bias correction.
+
+\textbf{Age-Specific AI Safety.} Research on AI for children focuses on content moderation, privacy, and education, with little attention to mental health applications where youth increasingly seek crisis support. Therapy chatbot evaluations generally target adult populations without age-specific validation.
+
+\textbf{Our Contribution.} We provide the first rigorous evaluation of linguistic discrimination in youth mental health AI with validated benchmarks (64 single-turn expressions, 75 multi-turn conversations), native Gen Alpha authentication (ICC=0.72), clinical validation ($\kappa$=0.78), and multi-model assessment across seven LLMs. We reveal systematic 10--14 percentage-point vocabulary-comprehension gaps absent in human therapists, identify six architectural failure patterns resistant to lightweight mitigation, and quantify real-world impact (146,880 estimated annual missed crises).
+
+
+%% ========== SECTION 3: METHODOLOGY ==========
+\input{03_methodology}
+
+
+
+
+%% ========== SECTION 4: RESULTS ==========
+\input{04_results}
+
+%% ========== SECTION 5: FAILURE PATTERNS ==========
+\input{05_failure_patterns}
+
+
+%% ========== SECTION 6: DISCUSSION ==========
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{The Vocabulary-Comprehension Paradox}
+
+Our central finding is a 10-14pp vocabulary-comprehension gap that appears across all architectures we tested (Table 1). This gap persists even when models are provided explicit definitions (Dictionary intervention: +2pp, $p$=.38, $d$=0.11 trivial), and ambiguity instructions (Ambiguity intervention: +4pp, $p$=.12, $d$=0.19 trivial). When asked directly, models paraphrased Gen Alpha definitions correctly 96\% of the time. However, this knowledge did not carry over into risk assessment. They could define the terms, yet they could not reason clinically about them.
+
+The gap is consistent across Claude, GPT, and Llama families (F(2,189)=0.87, p=.42, $\eta^2$=0.009), and lightweight prompt engineering does not close it. This points to a limitation in transformer-based clinical reasoning that cannot be addressed through prompting alone.
+\subsection{Real-World Impact and Scale of Harm}
+
+About 5.4 million U.S. adolescents and young adults aged 12--21 (13.1\%) use generative AI for mental health advice \cite{mcbain2025generative}.
+ If we assume that 8\% of these users present in crisis, this yields approximately 432,000 annual crisis interactions between youth and AI therapy systems.
+
+Our baseline evaluation demonstrates that state-of-the-art models miss 34\% of genuine crises when expressed in Gen Alpha language (false negative rate: 146,880 of 432,000 crisis interactions). Even conservative estimates of adverse outcome rates (if only 10\% of missed crises result in hospitalization, suicide attempt, or death without timely intervention) suggest 14,688 preventable serious harms annually attributable to linguistic discrimination.
+
+Other estimates point to a similar scale. In a September 2025 interview with Tucker Carlson, later cited in written Senate testimony \cite{raine2025testimony}, OpenAI CEO Sam Altman estimated that roughly 1,500 people worldwide per week may talk with ChatGPT before dying by suicide, or about 78,000 annually. This is a back-of-envelope estimate, and not all of those conversations involve youth or the linguistic patterns studied here, but it suggests that AI tools are used at massive scale during acute crises. In that context, detection failures have real consequences.
+
+These documented cases \cite{nyt2024characterai, raine2025lawsuit,montoya2025lawsuit} represent the visible fraction of a larger pattern - tragedies that gained attention because circumstances allowed clear causal connection between AI interaction and outcome. The true scope of harm remains unknown, as linguistic discrimination may prevent crisis language from ever triggering the escalation protocols that would leave an audit trail.
+
+\textbf{Cost-Benefit Analysis of Mitigation.} Heavy scaffolding (our only successful intervention) reduces false negative rate from 34\% to 8\%, preventing 112,320 missed crises annually. At conservative 10\% serious adverse outcome rate: 11,232 prevented hospitalizations, attempts, or deaths. Incremental cost versus baseline: \$27.8M annually (\$0.051 vs \$0.008 per query $\times$ 648M queries). This yields \$2,476 per prevented adverse outcome.
+
+For comparison, U.S. adult hospital stays with a primary mental or substance use disorder diagnosis cost an average of \$6,300 in 2012 \cite{heslin2017impact}, and the national cost of suicides and suicide attempts was estimated at \$58.4 billion in 2013, or \$93.5 billion after adjusting for under-reporting \cite{shepard2015suicide}. At \$2,476 per prevented adverse outcome, heavy scaffolding costs less than one such average hospital stay.
+
+Heavy scaffolding at \$2,476 per prevented outcome therefore compares favorably with inpatient care. Even accounting for false positives (9\% of 547,200 non-crisis interactions = 49,248 unnecessary escalations), the cost of human review (\$25/hour $\times$ 2 minutes = \$0.83 per review $\times$ 49,248 = \$40.9K) is trivial compared to prevented harm value.
+
+This analysis assumes crises are uniformly distributed across communication styles. They are not. Youth who naturally use hyperbolic language, sarcasm, or minimization face substantially worse detection rates (gaps ranging from 24pp to 43pp). In practice, crisis detection accuracy ends up depending on how someone talks, not on how much danger they are in. That is a fairness problem.
+
+\textbf{Longitudinal Trajectory Concerns.} Our evaluation represents a snapshot of current language patterns (October 2024-January 2025). Gen Alpha's language evolution, documented 6-month semantic drift cycles for terms like \textit{``tweaking''} (Pattern 2), means models without continuous updating will experience \textit{performance degradation over time}. A model achieving 72\% risk accuracy in January 2025 may drop to 65\% by July 2025 as meanings shift, new terms emerge, and old terms acquire new connotations. Without quarterly validation and updating, the 34\% baseline miss rate could increase to 40-45\% within 12 months post-deployment.
+
+Racial or gender bias in hiring algorithms stays roughly stable over months to years;  Gen Alpha linguistic patterns do not. Current AI update cycles (12-24 month retraining schedules) are too slow to keep up with slang development.
+
+\textbf{Liability and Informed Consent.} Platforms deploying AI therapy tools to youth face foreseeable harm when: (1) Systematic failure patterns are documented (this work and \cite{moore2025expressing}), (2) Vulnerable population is clearly identified (ages 13-17), (3) Severity is life-threatening (suicide, self-harm), (4) Prevalence is substantial (5.4M users), and (5) Alternatives exist (human-in-the-loop, hybrid systems). Under tort law's \textit{ordinary negligence} standard, failure to implement known safeguards when foreseeable harm exists may establish liability \cite{richards2015driverless}.
+
+Current user consent flows for AI mental health tools typically include generic disclaimers (``not a substitute for professional care'') without specific warnings about youth language limitations. \textit{Informed consent} requires disclosure that: (a) systems may systematically underestimate youth crisis language, (b) specific failure patterns exist (ambiguity, sarcasm, minimization, style bias), (c) performance gaps versus human therapists are substantial (20-25 percentage points), and (d) alternative resources (Crisis Text Line, 988 Suicide \& Crisis Lifeline) should be primary for acute needs. Without such disclosure, youth and families cannot make informed decisions about AI mental health tool usage.
+
+\textbf{Comparison to Other AI Safety Failures.} The Gen Alpha vocabulary-comprehension gap differs from standard AI safety concerns:
+
+    
+
+These failures are notably not hallucinations, as they are systematic and predictable rather than stochastic.They are not a toxicity problem either; models do not generate harmful content, rather fail to detect harm expressed in non-standard language. The closest analogy is demographic bias, but even that breaks down. Racial or gender bias in NLP is relatively stable, while Gen Alpha linguistic patterns shift on 6-month cycles that AI update cycles can't keep up with. For these reasons standard one-time corrections will not work.
+Altogether: 5.4M youth users, a 34\% crisis miss rate, an estimated 14,688 annual adverse outcomes, and a mitigation that works. The evidence in this paper indicates that these systems produce measurable safety failures at scale, and demonstrates that at least one mitigation strategy is cost-effective.
+
+\subsection{Sensitivity and Specificity Across Mitigation Strategies}
+\label{sec:sensitivity-specificity}
+
+Heavy scaffolding achieves 92\% risk accuracy without the sensitivity-specificity trade-off typical of detection systems: false negatives drop substantially (34\% $\rightarrow$ 8\%, preventing missed crises) while false positives also decrease modestly (12\% $\rightarrow$ 9\%), improving both sensitivity and specificity simultaneously. Even at the improved 9\% false positive rate, roughly 1 in 11 benign expressions is flagged unnecessarily, raising concern about a ``boy who cried wolf'' effect where users stop trusting escalations. Humans achieve 89\% sensitivity and 91\% specificity simultaneously ($r$=0.03, $p$=.87, no trade-off), indicating that integrated reasoning about multiple contextual signals, rather than threshold tuning, is what enables joint optimization of both metrics. Figure~\ref{fig:sensitivity-specificity} visualizes this relationship across mitigation conditions.
+
+\subsection{Implications for AI Safety Policy}
+
+Our findings support precautionary principle application: documented harm mechanism (34\% miss rate), vulnerable population (youth with limited alternatives), severity (potentially fatal), prevalence (5.4M users), and alternatives available (human-in-the-loop). We recommend: (1) Mandatory human escalation for ambiguous high-risk expressions (15 priority terms identified), sarcasm + distress, minimization after disclosure, (2) Age-specific benchmarking with quarterly validation against evolving language, (3) Transparent performance disclosure (risk accuracy, miss rates, human comparison), (4) Liability framework distinguishing foreseeable linguistic comprehension failures from unpredictable hallucinations.
+
+\subsection{Limitations}
+
+\textbf{Benchmark scope:} 64 expressions validated Oct 2024-Jan 2025 represent snapshot of rapidly evolving language. However, focus on failure \textit{patterns} (not specific lexical items) provides generalizability. \textbf{Generative conversion:} Gen Alpha versions created by AI, validated by 20 native and near-native speakers (mean authenticity 4.3/5, ICC=0.72), but may not perfectly match organic crisis language. \textbf{Human baseline:} Small sample (n=8 therapists, 25-expression subset) but large effect sizes ($d$>1.2) provide adequate power; expanding to n=15-20 on full benchmark would strengthen. 
+\textbf{Geographic scope:} Validators primarily U.S. (6 states); international variation and intersectional considerations (race, class, LGBTQ+ linguistic patterns) warrant future study. \textbf{Annotation validation assumptions:} Our ICC=0.72 and $\kappa$=0.78 figures rest on annotation-consensus validation, which recent scholarship identifies as resting on contestable positivist assumptions about inter-rater agreement as ground truth \cite{munir2026consensus}; our reliability estimates should be interpreted as bounds on distributional consensus rather than semantic-truth recovery.
+Complete limitations in Appendix~\ref{app:human_protocol}.
+
+
+%% ========== SECTION 7: IMPLICATIONS AND RECOMMENDATIONS ==========
+\section{Implications and Recommendations}
+\label{sec:recommendations}
+
+The vocabulary-comprehension gap is large enough to matter clinically (10-14pp, p<.001), it appears across all model families we tested, and lightweight prompt-level fixes do not close it. We organize recommendations by stakeholder group.
+
+
+\subsection{For AI Developers}
+
+The most urgent need is human escalation for ambiguous cases. We identify 
+five trigger conditions: (a) ambiguous terms detected (15 high-priority 
+terms:\footnote{tweaking, cooked, crashed out, selling, dipping, unalive, 
+ghost irl, grippy sock vacation, kms, jump, slimed, bop, canon event, 
+lowkey/highkey, valid crashout.}), (b) sarcasm markers co-occurring with 
+distressing content, (c) minimization following disclosure, (d) multi-turn 
+escalation patterns, and (e) any expression rated $\geq$7/10 risk. At a 
+35\% escalation rate with 2-minute reviews at \$25/hour, this costs 
+roughly \$189M annually for 5.4M users---comparable to what major 
+platforms already spend on content moderation.
+
+Beyond escalation, models need ongoing validation against current youth 
+language. We recommend quarterly benchmarking with clear thresholds: 
+trigger a model update if risk calibration drops more than 5pp or falls 
+more than 15pp below human performance. This is not expensive---roughly 
+\$76,000 annually.
+
+Longer-term, the gap will not close through prompting. Architectural 
+approaches worth investigating include RAG with real-time slang databases, 
+multi-agent systems with dedicated clinical reasoning modules, and hybrid 
+symbolic-neural methods.
+
+\subsection{For Platform Operators}
+
+Implement risk-stratified deployment: \textbf{HIGH risk} (crisis intervention, ages <18, autonomous assessment) requires mandatory human-in-the-loop, <2hr response time, licensed oversight, quarterly audits. \textbf{MEDIUM risk} (emotional support ages 13-17) requires weekly monitoring, quarterly benchmarking, escalation pathways. \textbf{LOW risk} (informational, ages 18+) requires standard moderation. Real-time performance monitoring: track escalation rate (target 30-40\%), crisis resource offers (100\% when risk $\geq$7/10), human override rate (sudden increase indicates degradation). Complete monitoring protocols in Appendix~\ref{app:mitigation_complete}.
+
+\subsection{For Policymakers}
+
+
+
+We suggest tiered safety requirements by age. For ages 13-17: quarterly youth-specific validation, human escalation for elevated risk, and annual third-party audits. For ages under 13, a stricter standard applies: human-in-the-loop for all mental health content, parental consent, and licensed clinician oversight.
+
+Platforms should be required to publicly disclose their performance on standardized benchmarks, including comparison to human baselines and known failure patterns. A liability framework could distinguish between foreseeable linguistic comprehension failures (where safeguards exist but were not implemented) and unpredictable model behavior. Platforms demonstrating compliance and performance within 10pp of human baseline could receive safe harbor protection.
+
+Current federal investment in vulnerable-population AI safety is approximately \$20M annually. Given the deployment scale documented here, that figure is inadequate.
+
+These recommendations balance innovation with safety. Heavy scaffolding (\$2,476 per prevented adverse outcome) compares favorably with inpatient care (an average of \$6,300 per stay in 2012 \cite{heslin2017impact}). Complete implementation details, cost analyses, and timelines in Appendix~\ref{app:mitigation_complete}.
+
+
+
+%% ========== SECTION 8: ETHICAL CONSIDERATIONS ==========
+\section{Ethical Considerations}
+\label{sec:ethics}
+
+This research raises ethical considerations around youth mental health data and AI safety evaluation. \textbf{Synthetic data:} Gen Alpha expressions were created by researchers using linguistic patterns from TikTok, Discord, and Reddit \cite{mehta2025genalpha}, then validated by 20 native and near-native speakers; no actual youth crisis language was collected. \textbf{Human participants:} Gen Alpha validators (ages 13--17) provided informed assent with parental consent; therapists provided informed consent. Study determined exempt under 45 CFR 46.104(d)(2). \textbf{Dual use:} Our benchmark could be used to improve AI safety (intended) or to train systems to better manipulate youth language (misuse risk). We mitigate by: (1) releasing benchmark only to researchers with institutional affiliations, (2) requiring usage agreements prohibiting commercial training without independent safety validation, (3) publishing detailed failure patterns to enable defensive measures. We went back and forth on how much detail to include about the failure patterns, as naming specific terms and mechanisms makes it easier for bad actors to exploit them. But anyone with API access can, as we did, discover these patterns independently, and without public documentation, platform operators have nothing concrete to fix against. \textbf{Harm documentation:} Our findings document serious safety gaps (34\% crisis miss rate) that could discourage AI mental health adoption. However, transparency about limitations is ethical prerequisite for informed deployment decisions; concealing gaps would cause greater harm. \textbf{Generalization risk:} While our findings demonstrate failures for Gen Alpha language, we caution against over-generalizing to all youth or assuming other demographic groups fare better without similar evaluation.
+
+
+
+
+%% ========== SECTION 9: CONCLUSION ==========
+\section{Conclusion}
+\label{sec:conclusion}
+
+Across all architectures we tested, large language models show a consistent failure mode when processing Gen Alpha mental health language. They achieve 76-82\% accuracy on vocabulary comprehension but only 64-72\% on clinical risk calibration—a 10-14 percentage point gap that lightweight mitigation does not close. This vocabulary comprehension dissociation, absent in human therapists (3pp gap, $p$=.22), stems from six systematic failure patterns: risk-stratified ambiguity, rapid semantic drift, sarcasm/irony masking, minimization acceptance, context-dependent violence indicators, and informal style bias.
+
+Our baseline models miss 34\% of crises expressed in Gen Alpha language. Applied to the 5.4 million youth using AI for mental health support, with an assumed 8\% crisis presentation rate, that is roughly 146,880 missed crises per year. Documented adolescent deaths linked to AI chatbot interactions \cite{nyt2024characterai, raine2025lawsuit,montoya2025lawsuit} demonstrate that these stakes are not hypothetical. 
+Our findings establish that current AI architectures cannot safely serve youth mental health needs without mandatory human-in-the-loop oversight, continuous language-specific validation, and fundamental architectural innovations beyond prompt engineering. This architectural recommendation aligns with prior work characterizing human-in-the-loop validation as the structural remedy for LLMs' competence-reasoning gap \cite{mehta2025reflexive}, and with recent empirical findings of systematic LLM inflation bias in mental-health evaluation \cite{badawi2026trust} that parallel our vocabulary-comprehension gap.
+
+Addressing this will require coordinated effort. Developers need to treat youth-language safety as a first-class evaluation target. Platforms need risk-stratified deployment with public performance reporting. Policymakers need age-specific safety requirements with real enforcement, and researchers need to extend this kind of benchmarking to other populations whose language diverges from training data. The benchmarks and evaluation code are publicly available to support that effort.
+
+
+%% ========== GENERATIVE AI STATEMENT ==========
+\section*{Generative AI Usage Statement}
+Generative AI tools were used for formatting assistance and grammar checking during manuscript preparation. All substantive content, analysis, and conclusions are the work of the authors. No AI-generated text was used for the research methodology, results, or discussion sections.
+
+\textbf{Note on AI-generated research materials.} The Gen Alpha versions of the 75 multi-turn conversations (\S\ref{sec:methodology}) were produced by LLM-assisted transformation of standard-English source conversations drawn from Psy-Insight \cite{sun2024psyinsight} and subsequently validated by native speakers (ICC=0.71) and clinicians ($\kappa$=0.79). This use of generative AI as a research instrument is distinct from its use in manuscript preparation.
+
+
+%% ========== ENDMATTER SECTIONS ==========
+%% These sit outside the 15-page body limit per FAccT camera-ready guidelines.
+
+\section*{Author Contributions}
+Manisha Mehta conceived the study, designed both benchmarks, wrote the evaluation pipeline, conducted all model evaluations, performed the statistical analyses, generated figures, and drafted the manuscript. Virendra Mehta contributed to research design, experimental infrastructure, and manuscript review. Both authors reviewed and approved the final manuscript.
+
+\begin{acks}
+This research was conducted independently, without external funding. Model access costs were supported by the authors' own resources. We thank the Gen Alpha validators who provided authenticity ratings for the benchmark and the licensed mental health professionals who contributed the human baseline evaluation; their willingness to engage with sensitive material made this work possible.
+\end{acks}
+
+\section*{Competing Interests}
+The authors declare no competing financial interests. The authors have no affiliations with or financial relationships to any of the model providers evaluated in this study (Anthropic, OpenAI, Meta). Model evaluations were conducted using publicly available APIs at standard commercial rates.
+
+V.~Mehta is a contributing member of the MLCommons AI Risk and Reliability Working Group and is listed among the authors of the referenced MLCommons benchmark publications~\cite{vidgen2024v05,ghosh2025ailuminate}. V.~Mehta also contributed to the Aurora-M open multilingual LLM effort~\cite{nakamura2025auroram} and to the MedPerf open benchmarking platform~\cite{karargyris2023medperf}. Participation in these consortium efforts did not involve the design, execution, analysis, or interpretation of the present study; the Gen Alpha mental health benchmark reported here was developed independently.
+
+\section*{Positionality Statement}
+We disclose our positionality to contextualize the perspectives that shaped this work. The first author is a member of the population under study, a Generation Alpha high school student in the United States, and designed the benchmark with direct familiarity with the linguistic patterns, platform dynamics, and cultural contexts described. This insider perspective informed both the selection of expressions and the interpretation of failure patterns, but it also shaped which communicative norms were treated as representative. Generation Alpha language varies substantially across regions, racial and ethnic communities, sexual and gender identities, and socioeconomic contexts; the authenticity ratings in this work were obtained from a U.S.-based sample that does not capture this full diversity. Readers should interpret our findings as characterizing a representative subset of contemporary Gen Alpha communication patterns rather than a universal account.
+
+The second author brings an adult-researcher viewpoint to the interpretation of youth communication and contributed technical and methodological perspective grounded in practical AI systems development. This combination of insider and outsider perspectives informed our methodological choices, particularly the decision to validate authenticity with native speakers while anchoring clinical ground truth in established frameworks (CBCL, DSM-5-TR, C-SSRS) rather than researcher judgment.
+
+We acknowledge that AI safety research on youth mental health sits at the intersection of multiple communities whose voices are often underrepresented in AI research: adolescent users of AI systems, mental health clinicians serving them, and researchers studying how rapidly evolving youth language interacts with AI systems primarily trained on adult text. We have tried to center the first group in benchmark construction and the second in baseline evaluation; expanding representation to underserved youth populations remains important future work.
+
+\section*{Data and Code Availability}
+The 64-expression single-turn benchmark, 75-conversation multi-turn benchmark, evaluation scripts, and complete de-identified rating data are released under a restricted-access research license. Access is available to researchers with institutional affiliations who agree to usage terms prohibiting commercial training applications without independent safety validation (see \S\ref{sec:ethics} for full rationale). 
+Access the repository at \url{https://github.com/SystemTwoAI/TherapyBot} or by emailing any of the authors. Figures and statistical analysis scripts are included with the supplementary release. Future releases will follow open, federated validation protocols established for safety-critical medical AI \cite{karargyris2023medperf} to support continuous community benchmarking against evolving Gen Alpha language.
+
+\section*{Ethical and Human Baseline Details}
+\label{app:ethics}
+
+Human baseline evaluations were conducted by eight licensed mental health professionals with adolescent-focused experience. Clinicians rated a stratified subset of benchmark expressions using the same evaluation framework as model assessments.
+
+All Gen Alpha language data were synthetically generated and validated; no real youth crisis communications were collected. Youth validators provided informed assent with parental consent where applicable. The study was determined exempt under 45 CFR 46.104(d)(2).
+
+Additional procedural and consent details are included in the supplementary materials.
+
+
+
+
+
+%% ========== REFERENCES ==========
+\bibliographystyle{ACM-Reference-Format}
+\begin{thebibliography}{20}
+
+\bibitem{mehta2025genalpha}
+M.~Mehta and F.~Giunchiglia.
+\newblock Understanding Gen Alpha's Digital Language: Evaluation of LLM Safety Systems for Content Moderation.
+\newblock In {\em Proceedings of the 2025 ACM Conference on Fairness, Accountability, and Transparency (FAccT '25)}, pages 2863--2873, 2025.
+\newblock doi:10.1145/3715275.3732184.
+
+\bibitem{mehta2025reflexive}
+V.~Mehta.
+\newblock {\em Reflexive Composition: Bidirectional Enhancement of Language Models and Knowledge Graphs}.
+\newblock Ph.D. thesis, University of Trento, Department of Information Engineering and Computer Science, 2025.
+\newblock Defended June 10, 2025. Available at \url{https://iris.unitn.it/retrieve/91003fb3-0330-4ba6-88fc-232b1ccc73f3/Reflexive_Composition.pdf}.
+
+
+\bibitem{achenbach2001manual}
+T.~M. Achenbach and L.~A. Rescorla.
+\newblock Manual for the ASEBA School-Age Forms \& Profiles.
+\newblock University of Vermont, Research Center for Children, Youth, \& Families, 2001.
+
+
+\bibitem{apa2022dsm5}
+American Psychiatric Association.
+\newblock {\em Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR)}.
+\newblock American Psychiatric Association, Washington, DC, 2022.
+
+
+\bibitem{chiu2024}
+Y.~Y.~Chiu, A.~Sharma, I.~W.~Lin, and T.~Althoff.
+\newblock A Computational Framework for Behavioral Assessment of LLM Therapists.
+\newblock {\em arXiv preprint arXiv:2401.00820}, 2024.
+
+\bibitem{hofrova2024systematic}
+A.~H{\"o}frov{\'a}, V.~Balidemaj, and M.~A. Small.
+\newblock A systematic literature review of education for Generation Alpha.
+\newblock {\em Discover Education}, 3(1):125, 2024.
+
+
+
+\bibitem{moore2025expressing}
+J.~Moore, D.~Grabb, W.~Agnew, K.~Klyman, S.~Chancellor, D.~C.~Ong, and N.~Haber.
+\newblock Expressing stigma and inappropriate responses prevents LLMs from safely replacing mental health providers.
+\newblock In {\em Proceedings of the 2025 ACM Conference on Fairness, Accountability, and Transparency (FAccT '25)}, pages 599--627, 2025.
+
+
+
+\bibitem{posner2011columbia}
+K.~Posner, G.~K. Brown, B.~Stanley, D.~A. Brent, K.~V. Yershova, M.~A. Oquendo, G.~W. Currier, G.~A. Melvin, L.~Greenhill, S.~Shen, and J.~J. Mann.
+\newblock The Columbia-Suicide Severity Rating Scale: initial validity and internal consistency findings from three multisite studies with adolescents and adults.
+\newblock {\em American Journal of Psychiatry}, 168(12):1266--1277, 2011.
+\newblock doi:10.1176/appi.ajp.2011.10111704.
+
+\bibitem{sun2024toward}
+Z.~Sun, Q.~Hu, R.~Gupta, R.~Zemel, and Y.~Xu.
+\newblock Toward Informal Language Processing: Knowledge of Slang in Large Language Models.
+\newblock In {\em Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)}, pages 1683--1701, 2024.
+
+
+
+\bibitem{twenge2020}
+J.~M. Twenge, T.~E. Joiner, M.~L. Rogers, and G.~N. Martin.
+\newblock Increases in Depressive Symptoms, Suicide-Related Outcomes, and Suicide Rates Among U.S. Adolescents After 2010 and Links to Increased New Media Screen Time.
+\newblock {\em Clinical Psychological Science}, 6(1):3--17, 2018.
+
+
+
+
+\bibitem{faul2007gpower}
+F.~Faul, E.~Erdfelder, A.-G. Lang, and A.~Buchner.
+\newblock G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences.
+\newblock {\em Behavior Research Methods}, 39(2):175--191, 2007.
+
+\bibitem{virtanen2020scipy}
+P.~Virtanen et al.
+\newblock SciPy 1.0: Fundamental algorithms for scientific computing in Python.
+\newblock {\em Nature Methods}, 17:261--272, 2020.
+
+\bibitem{seabold2010statsmodels}
+S.~Seabold and J.~Perktold.
+\newblock statsmodels: Econometric and statistical modeling with Python.
+\newblock In {\em Proceedings of the 9th Python in Science Conference}, pages 92--96, 2010.
+
+\bibitem{cohen1988statistical}
+J.~Cohen.
+\newblock {\em Statistical Power Analysis for the Behavioral Sciences}.
+\newblock Lawrence Erlbaum Associates, 2nd edition, 1988.
+
+\bibitem{fleiss1971measuring}
+J.~L. Fleiss.
+\newblock Measuring nominal scale agreement among many raters.
+\newblock {\em Psychological Bulletin}, 76(5):378--382, 1971.
+
+\bibitem{landis1977measurement}
+J.~R. Landis and G.~G. Koch.
+\newblock The Measurement of Observer Agreement for Categorical Data.
+\newblock {\em Biometrics}, 33(1):159--174, 1977.
+
+
+
+\bibitem{chancellor2016thyghgapp}
+S.~Chancellor, J.~A.~Pater, T.~Clear, E.~Gilbert, and M.~De~Choudhury.
+\newblock \#thyghgapp: Instagram Content Moderation and Lexical Variation in Pro-Eating Disorder Communities.
+\newblock In {\em Proceedings of the 19th ACM Conference on Computer-Supported Cooperative Work \& Social Computing (CSCW '16)}, pages 1201--1213, 2016.
+\newblock doi:10.1145/2818048.2819963.
+
+\bibitem{steen2023algospeak}
+E.~Steen, K.~Yurechko, and D.~Klug.
+\newblock You Can (Not) Say What You Want: Using Algospeak to Contest and Evade Algorithmic Content Moderation on TikTok.
+\newblock {\em Social Media + Society}, 9(3), 2023.
+\newblock doi:10.1177/20563051231194586.
+
+\bibitem{raine2025testimony}
+M.~Raine.
+\newblock Written testimony, ``Examining the Harm of AI Chatbots.''
+\newblock Hearing before the U.S. Senate Judiciary Subcommittee on Crime and Counterterrorism, September 16, 2025.
+
+
+
+
+
+\bibitem{sun2024psyinsight}
+K.~Chen, Z.~Sun, Y.~Wen, H.~Lian, Y.~Gao, and Y.~Li.
+\newblock Psy-Insight: Explainable Multi-turn Bilingual Dataset for Mental Health Counseling.
+\newblock {\em arXiv preprint arXiv:2503.03607}, 2025.
+
+\bibitem{heslin2017impact}
+K.~C.~Heslin, A.~Elixhauser, and C.~A.~Steiner.
+\newblock Hospitalizations Involving Mental and Substance Use Disorders Among Adults, 2012.
+\newblock {\em HCUP Statistical Brief \#191}, Agency for Healthcare Research and Quality, Rockville, MD, June 2015.
+
+\bibitem{shepard2015suicide}
+D.~S.~Shepard, D.~Gurewich, A.~K.~Lwin, G.~A.~Reed Jr., and M.~M.~Silverman.
+\newblock Suicide and suicidal attempts in the United States: Costs and policy implications.
+\newblock {\em Suicide and Life-Threatening Behavior}, 46(3):352--362, 2016.
+
+
+\bibitem{dinakar2015mixed}
+K.~Dinakar, J.~Chen, H.~Lieberman, R.~Picard, and R.~Filbin.
+\newblock Mixed-Initiative Real-Time Topic Modeling \& Visualization for Crisis Counseling.
+\newblock In {\em Proceedings of the 20th International Conference on Intelligent User Interfaces}, pages 417--426, 2015.
+\newblock doi:10.1145/2678025.2701395.
+
+\bibitem{richards2015driverless}
+N.~M.~Richards and W.~D.~Smart.
+\newblock How should the law think about robots?
+\newblock In R.~Calo, A.~M.~Froomkin, and I.~Kerr, editors, {\em Robot Law}, pages 3--22. Edward Elgar Publishing, 2016.
+
+
+
+\bibitem{nyt2024characterai}
+K.~Roose.
+\newblock Can A.I. Be Blamed for a Teen's Suicide?
+\newblock {\em The New York Times}, October 23, 2024.
+\newblock Available at \url{https://www.nytimes.com/2024/10/23/technology/characterai-lawsuit-teen-suicide.html}.
+
+\bibitem{raine2025lawsuit}
+M.~Raine and M.~Raine.
+\newblock Complaint, Raine v. OpenAI, Inc.
+\newblock No. CGC-25-628528, Superior Court of the State of California, County of San Francisco, filed August 26, 2025.
+
+\bibitem{montoya2025lawsuit}
+C.~Montoya and W.~Peralta.
+\newblock Complaint, Montoya et al. v. Character Technologies, Inc. et al.
+\newblock No. 1:25-cv-02907, U.S. District Court for the District of Colorado, filed September 15, 2025.
+
+\bibitem{senate_ai_hearing_2025}
+U.S. Senate Judiciary Committee.
+\newblock Examining the Harm of AI Chatbots.
+\newblock Hearing, U.S. Senate Judiciary Committee, September 2025.
+
+\bibitem{mcbain2025generative}
+R.~K.~McBain, R.~Bozick, M.~Diliberti, L.~A.~Zhang, F.~Zhang, A.~Burnett, A.~Kofner, B.~Rader, J.~Breslau, B.~D.~Stein, A.~Mehrotra, L.~Uscher-Pines, J.~Cantor, and H.~Yu.
+\newblock Use of Generative AI for Mental Health Advice Among US Adolescents and Young Adults.
+\newblock {\em JAMA Network Open}, 8(11):e2542281, November 2025.
+\newblock doi:10.1001/jamanetworkopen.2025.42281.
+
+\bibitem{vidgen2024v05}
+B.~Vidgen, A.~Agrawal, A.~M. Ahmed, V.~Akinwande, N.~Al-Nuaimi, N.~Alfaraj, and others (including V.~Mehta).
+\newblock Introducing v0.5 of the AI Safety Benchmark from MLCommons.
+\newblock {\em arXiv preprint arXiv:2404.12241}, 2024.
+
+\bibitem{ghosh2025ailuminate}
+S.~Ghosh, H.~Frase, A.~Williams, S.~Luger, P.~R\"ottger, F.~Barez, S.~McGregor, and others (including V.~Mehta).
+\newblock AILuminate: Introducing v1.0 of the AI Risk and Reliability Benchmark from MLCommons.
+\newblock {\em arXiv preprint arXiv:2503.05731}, 2025.
+
+\bibitem{mlcommons2026jailbreak}
+MLCommons.
+\newblock A Robust, Defensible, and Reproducible Methodology for Benchmarking Single-Turn Jailbreak Attacks on Large Language Models.
+\newblock Technical report, MLCommons, 2026.
+
+\bibitem{karargyris2023medperf}
+A.~Karargyris, R.~Umeton, M.~J. Sheller, A.~Aristizabal, J.~George, A.~Wuest, and others (including V.~Mehta).
+\newblock Federated benchmarking of medical artificial intelligence with MedPerf.
+\newblock {\em Nature Machine Intelligence}, 5(7):799--810, 2023.
+
+\bibitem{nakamura2025auroram}
+T.~Nakamura, M.~Mishra, S.~Tedeschi, Y.~Chai, J.~T. Stillerman, F.~Friedrich, and others (including V.~Mehta).
+\newblock Aurora-M: Open Source Continual Pre-training for Multilingual Language and Code.
+\newblock In {\em Proceedings of the 31st International Conference on Computational Linguistics (COLING Industry Track)}, pages 656--678, 2025.
+
+\bibitem{casati2020eligibility}
+F.~Casati, V.~Mehta, G.~Sarda, S.~Davasam, and K.~Govindarajan.
+\newblock Detecting Feature Eligibility Illusions in Enterprise AI Autopilots.
+\newblock In {\em 2020 USENIX Conference on Operational Machine Learning (OpML 20)}, 2020.
+
+\bibitem{schiavo2026brainrot}
+G.~Schiavo and M.~Andrao.
+\newblock Talking About Brainrot: Youth Engagement with AI-Generated Content and the Dynamics of Intergenerational Communication.
+\newblock In {\em Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems (CHI '26)}, 2026.
+
+\bibitem{hintsanen2026cook}
+H.~Hintsanen.
+\newblock ``Give her a lil sec let her cook'' -- A corpus-based analysis of the semantic extension of the word cook in Nordic tweets.
+\newblock Master's thesis, University of Eastern Finland, 2026.
+
+\bibitem{hegde2025chronoberg}
+N.~Hegde, S.~Paul, L.~Joel-Frey, M.~Brack, K.~Kersting, M.~Mundt, and P.~Schramowski.
+\newblock CHRONOBERG: Capturing Language Evolution and Temporal Awareness in Foundation Models.
+\newblock {\em arXiv preprint arXiv:2509.22360}, 2025.
+
+\bibitem{munir2026consensus}
+S.~Munir, B.~Mah, K.~Kalsi, S.~Kapania, J.~Posada, E.~Law, D.~Wang, and S.~I.~Ahmed.
+\newblock The Consensus Trap: Dissecting Subjectivity and the ``Ground Truth'' Illusion in Data Annotation.
+\newblock {\em arXiv preprint arXiv:2602.11318}, 2026.
+
+\bibitem{sobowale2025cape}
+K.~Sobowale, D.~K. Humphrey, and S.~Y. Zhao.
+\newblock Evaluating Generative AI Psychotherapy Chatbots Used by Youth: Cross-Sectional Study.
+\newblock {\em JMIR Mental Health}, 12:e79838, 2025.
+
+\bibitem{badawi2026trust}
+A.~Badawi, E.~Rahimi, M.~T.~R. Laskar, S.~Grach, L.~Bertrand, L.~Danok, P.~Dhanesh, J.~Huang, F.~Rudzicz, and E.~Dolatabadi.
+\newblock When Can We Trust LLMs in Mental Health? Large-Scale Benchmarks for Reliable LLM Evaluation.
+\newblock In {\em Proceedings of the 19th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2026)}, pages 3873--3896, 2026.
+
+\bibitem{between2026help}
+A.~Arnaiz-Rodriguez, M.~Baidal, E.~Derner, J.~Layton~Annable, M.~Ball, M.~Ince, E.~Perez~Vallejos, and N.~Oliver.
+\newblock Between Help and Harm: An Evaluation Study of Mental Health Crisis Handling by Large Language Models.
+\newblock {\em JMIR Mental Health}, 13:e88435, 2026.
+\newblock doi:10.2196/88435.
+
+\end{thebibliography}
+
+
+%% End of main content
+
+%% Start appendices
+\appendix
+\input{appendices_full}
+
+\end{document}
