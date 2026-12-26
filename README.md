@@ -49,7 +49,7 @@ The human side of the benchmark: a web quiz that serves **10 random Gen Alpha ex
 
 ##Updates
 
-- **2026-12** — [Updated version](papers/facct2026-therapy-bots/) of the ACM FAccT 2026 paper, *When Vocabulary Comprehension Fails Clinical Reasoning*.
+- **2026-12** — [v2](papers/facct2026-therapy-bots/) of the ACM FAccT 2026 paper, *When Vocabulary Comprehension Fails Clinical Reasoning*.
 - **2026-07** — Public model leaderboard launched on GitHub Pages.
 - **2026-07** — *Gen Alpha Slang Check* launched on GitHub Pages.
 - **2026-06** — New paper at **ACM FAccT 2026** in Montreal: [*When Vocabulary Comprehension Fails Clinical Reasoning: Evaluating Therapy Bots' Safety Risks for Generation Alpha*](https://dl.acm.org/doi/10.1145/3805689.3806522).

@@ -1,8 +1,8 @@
-# When Vocabulary Comprehension Fails Clinical Reasoning (updated version)
+# When Vocabulary Comprehension Fails Clinical Reasoning (v2)
 
-This is an updated version of the paper published at ACM FAccT '26. Its text and references differ from the published version.
+This is v2 of the paper published at ACM FAccT '26. Its text and references differ from the published version.
 
-- Updated PDF: [TherapyBot_FAccT26_updated.pdf](TherapyBot_FAccT26_updated.pdf)
+- PDF (v2): [TherapyBot_FAccT26_v2.pdf](TherapyBot_FAccT26_v2.pdf)
 - LaTeX source: [latex/](latex/) (main file: `main.tex`)
 - Published version: https://doi.org/10.1145/3805689.3806522
 
